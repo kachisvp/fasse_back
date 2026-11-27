@@ -30,16 +30,22 @@ mysql -u root -p -e "select version();" 2>&1
 ```
 # キャッシュを使用せず最新の情報に更新
 ./gradlew --refresh-dependencies
+
 # ビルド(テスト・カバレッジ 80% の検証を含む)
 ./gradlew build
+
 # テスト(fasse_test データベースを使用する)
 ./gradlew test
+
 # カバレッジレポート(build/reports/jacoco/test/html/index.html)
 ./gradlew jacocoTestReport
+
 # 開発用 DB(fasse)の全データを削除してテストデータを投入
 ./gradlew seedLocal -Pconfirm=yes
+
 # ローカル起動(システム環境変数 SPRING_PROFILES_ACTIVE=local が必要)
 ./gradlew bootRun
+
 ```
 
 **テストは[fasse_test]のデータを削除・投入する。データベース名が[_test]で終わらない場合、テストデータの投入は中止される**
@@ -72,12 +78,16 @@ Google Chrome がインストールされていないと、[flutter doctor -v]�
 
 ### コマンドプロンプトを開き、version を確認
 
+```
 git --version
+```
 
 ### Git 初期設定
 
+```
 git config --global user.name "Namae Myoji"
-git config --global user.email "_username_@example.com"
+git config --global user.email "<<_username_>>@example.com"
+```
 
 ## TortoiseGit
 
@@ -89,11 +99,11 @@ git config --global user.email "_username_@example.com"
 
 ### install
 
-[C:\Users\'_username_'\dev\flutter\]となる様に保存
+[C:\Users\<<_username_>>\dev\flutter\]となる様に保存
 
 ### システム環境変数に以下を追加
 
-PATH=%PATH%;"C:\Users\'_username_'\dev\flutter\bin"
+PATH=%PATH%;"C:\Users\<<_username_>>\dev\flutter\bin"
 
 ### Flutter が利用可能になっていることを確認
 
@@ -109,16 +119,20 @@ flutter doctor -v
 ## OpenJDK21
 
 [openjdk-21+35_windows-x64_bin.zip]
-[C:\Users\'_username_'\dev\jdk-21\]となる様に保存
+[C:\Users\<<_username_>>\dev\jdk-21\]となる様に保存
 
 ### システム環境変数に以下を追加
 
-JAVA*HOME="C:\Users\'\_username*'\dev\jdk-21"
+```
+JAVA_HOME="C:\Users\<<_username_>>\dev\jdk-21"
 PATH=%PATH%;"%JAVA_HOME%\bin"
+```
 
 ### コマンドプロンプトを開き、version を確認
 
+```
 java --version
+```
 
 ## Visual Studio Code
 
@@ -128,7 +142,9 @@ java --version
 
 ### システム環境変数に以下を追加
 
+```
 SPRING_PROFILES_ACTIVE=local
+```
 
 ### Visual Studio Code Settings
 
@@ -137,15 +153,15 @@ SPRING_PROFILES_ACTIVE=local
 
 ```
 {
-    "java.jdt.ls.java.home": "C:/Users/_username_/dev/jdk-21",
+    "java.jdt.ls.java.home": "C:/Users/<<_username_>>/dev/jdk-21",
     "java.configuration.runtimes": [
         {
             "name": "JavaSE-21",
-            "path": "C:/Users/_username_/dev/jdk-21",
+            "path": "C:/Users/<<_username_>>/dev/jdk-21",
             "default": true,
         },
     ],
-    "java.import.gradle.java.home": "C:/Users/_username_/dev/jdk-21",
+    "java.import.gradle.java.home": "C:/Users/<<_username_>>/dev/jdk-21",
     // "http.proxy": "http://_domain_:8080",
     // "https.proxy": "http://_domain_:8080",
     // "http.proxyStrictSSL": false
@@ -238,14 +254,21 @@ PCを再起動
 
 [MySQL Configurator]が起動したら、以下の通り設定する
 
-- [Welcome]: [Next]
-- [Data Directory]: [C:\ProgramData\MySQL\MySQL Server 8.4\]であることを確認 > [Next]
-- [Type and Networking]: [Config Type]は[Development Computer]、[Port]は[3306]のまま[Next]
-- [Accounts and Roles]: [MySQL Root Password], [Repeat Password]: [_任意のパスワード_]を入力して[Next]
-- [Windows Service]: [Windows Service Name]が[MySQL84]であることを確認、その他デフォルトで[Next]
-- [Server File Permissions]: [Next]
-- [Sample Databases]: チェックを入れずに[Next]
-- [Apply Configuration]で[Execute]を押下
+> **[<<_任意のパスワード_>>]には、普段使っているパスワードを絶対に使い回さないこと**
+>
+> - このパスワードは[application-local.yaml]等に平文で記載する
+> - ローカル DB は自分の PC からのみ接続でき、中身もテストデータのみのため、見られても問題ない
+> - そのため、簡単な値(例: [pass])で構わない
+> - 他の PC から接続されないよう、"Type and Networking"で[Open Windows Firewall ports for network access]のチェックを外すこと
+
+- "Welcome": [Next]
+- "Data Directory": [C:\ProgramData\MySQL\MySQL Server 8.4\]であることを確認 > [Next]
+- "Type and Networking": [Config Type]は[Development Computer]、[Port]は[3306]のまま、[Open Windows Firewall ports for network access]のチェックを外して[Next]
+- "Accounts and Roles": [MySQL Root Password], [Repeat Password]: [<<_任意のパスワード_>>]を入力して[Next]
+- "Windows Service": [Windows Service Name]が[MySQL84]であることを確認、その他デフォルトで[Next]
+- "Server File Permissions": [Next]
+- "Sample Databases": チェックを入れずに[Next]
+- "Apply Configuration": [Execute]を押下
 - すべての項目にチェックが付き、[Next] > [Finish]
 
 > [The configuration for MySQL Server 8.4.x was successful.]と表示されたことを確認
@@ -268,7 +291,9 @@ PCを再起動
 
 ### コマンドプロンプトを開き、version を確認
 
+```
 mysql --version
+```
 
 > [mysql Ver 8.4.x for Win64 on x86_64 (MySQL Community Server - GPL)]が表示されることを確認
 
@@ -280,11 +305,11 @@ mysql --version
 mysql -u root -p
 ```
 
-install 時の[_任意のパスワード_]を入力
+install 時の[<<_任意のパスワード_>>]を入力
 以下を入力
 
 ```
-create user admin identified by '_任意のパスワード_';
+create user admin identified by '<<_任意のパスワード_>>';
 create database fasse;
 create database fasse_test;
 grant all on fasse.* to admin;
@@ -318,7 +343,7 @@ Username: admin
 ```
 
 左の[DATABASE CONNECTION] > [fasse]を右クリック > [Open New Database Connection]を押下
-install 時の[_任意のパスワード_]を入力
+install 時の[<<_任意のパスワード_>>]を入力
 
 ### [fasse]の[DB Notebook]が開いたらバージョンを確認
 
@@ -364,7 +389,7 @@ VSCode を再起動
 #### application-\*.yaml 設定
 
 [src/main/resources/application-*.yaml]は DB のパスワード等を直接記載するため、[.gitignore]の対象としてリポジトリに含めていない
-以下の 2 ファイルを[src/main/resources/]に作成する
+[src/main/resources/application.yaml]をコピーして、以下の 2 ファイルを[src/main/resources/]に作成する
 
 **作成したファイルはコミットしないこと**
 
@@ -375,10 +400,11 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/fasse?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
     username: admin
-    password: _任意のパスワード_
+    password: <<_任意のパスワード_>>
 
 fasse:
-  # local プロファイルでは認証を行わないため、JWT の公開鍵(fasse.jwt)は設定不要
+    # local プロファイルでは認証を行わないため、JWT の公開鍵(fasse.jwt)は設定不要
+    public-key-pem: ""
   cors:
     allowed-origins: http://localhost:5000
 ```
@@ -390,7 +416,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/fasse_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
     username: admin
-    password: _任意のパスワード_
+    password: <<_任意のパスワード_>>
 
 fasse:
   jwt:
@@ -400,7 +426,8 @@ fasse:
     allowed-origins: http://localhost:5000
 ```
 
-- [_任意のパスワード_]は database 作成時に[admin]に設定したパスワード
+- [<<_任意のパスワード_>>]は database 作成時に[admin]に設定したパスワード
+- 本ファイルは画面共有で見られる前提のため、普段使っているパスワードを記載しないこと([MySQL Configurator で初期設定]を参照)
 - [public-key-pem]が未設定・不正の場合もアプリケーションは起動するが、全 API が 401 を返す
 
 [src/main/java/com/example/fasse_back/FasseBackApplication.java]をデバッグ実行
@@ -457,14 +484,14 @@ flutter run -d chrome
 
 Flutter-SpringBoot をローカル環境で連携すると、[CORS: Cross-Origin Resource Sharing]で止められるため、開発用に以下を修正
 
-[C:\Users\_username_\dev\flutter\packages\flutter_tools\lib\src\web\chrome.dart]を開く
+[C:\Users\<<_username_>>\dev\flutter\packages\flutter_tools\lib\src\web\chrome.dart]を開く
 
 ```
       '--disable-extensions',
       '--disable-web-security', // 開発用にこの行を追加
 ```
 
-[C:\Users\_username_\dev\flutter\bin\cache\flutter_tools.stamp]を削除
+[C:\Users\<<_username_>>\dev\flutter\bin\cache\flutter_tools.stamp]を削除
 **ビルド時に再作成されるファイルのため、削除しても問題ない**
 
 Chrome で Flutter アプリが動作することを確認
