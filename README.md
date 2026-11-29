@@ -85,8 +85,8 @@ git --version
 ### Git 初期設定
 
 ```
-git config --global user.name "Namae Myoji"
-git config --global user.email "<<_username_>>@example.com"
+git config --global user.name "<<_git_user_name_>>"
+git config --global user.email "<<_git_user_email_>>"
 ```
 
 ## TortoiseGit
@@ -99,11 +99,13 @@ git config --global user.email "<<_username_>>@example.com"
 
 ### install
 
-[C:\Users\<<_username_>>\dev\flutter\]となる様に保存
+[`C:\Users\<<_username_>>\dev\flutter\`]となる様に保存
 
 ### システム環境変数に以下を追加
 
+```
 PATH=%PATH%;"C:\Users\<<_username_>>\dev\flutter\bin"
+```
 
 ### Flutter が利用可能になっていることを確認
 
@@ -119,7 +121,7 @@ flutter doctor -v
 ## OpenJDK21
 
 [openjdk-21+35_windows-x64_bin.zip]
-[C:\Users\<<_username_>>\dev\jdk-21\]となる様に保存
+[`C:\Users\<<_username_>>\dev\jdk-21\`]となる様に保存
 
 ### システム環境変数に以下を追加
 
@@ -162,8 +164,8 @@ SPRING_PROFILES_ACTIVE=local
         },
     ],
     "java.import.gradle.java.home": "C:/Users/<<_username_>>/dev/jdk-21",
-    // "http.proxy": "http://_domain_:8080",
-    // "https.proxy": "http://_domain_:8080",
+    // "http.proxy": "http://<<_proxy_>>:8080",
+    // "https.proxy": "http://<<_proxy_>>:8080",
     // "http.proxyStrictSSL": false
 }
 ```
@@ -254,7 +256,7 @@ PCを再起動
 
 [MySQL Configurator]が起動したら、以下の通り設定する
 
-> **[<<_任意のパスワード_>>]には、普段使っているパスワードを絶対に使い回さないこと**
+> **[`<<_password_>>`]には、普段使っているパスワードを絶対に使い回さないこと**
 >
 > - このパスワードは[application-local.yaml]等に平文で記載する
 > - ローカル DB は自分の PC からのみ接続でき、中身もテストデータのみのため、見られても問題ない
@@ -264,7 +266,7 @@ PCを再起動
 - "Welcome": [Next]
 - "Data Directory": [C:\ProgramData\MySQL\MySQL Server 8.4\]であることを確認 > [Next]
 - "Type and Networking": [Config Type]は[Development Computer]、[Port]は[3306]のまま、[Open Windows Firewall ports for network access]のチェックを外して[Next]
-- "Accounts and Roles": [MySQL Root Password], [Repeat Password]: [<<_任意のパスワード_>>]を入力して[Next]
+- "Accounts and Roles": [MySQL Root Password], [Repeat Password]: [`<<_password_>>`]を入力して[Next]
 - "Windows Service": [Windows Service Name]が[MySQL84]であることを確認、その他デフォルトで[Next]
 - "Server File Permissions": [Next]
 - "Sample Databases": チェックを入れずに[Next]
@@ -305,11 +307,11 @@ mysql --version
 mysql -u root -p
 ```
 
-install 時の[<<_任意のパスワード_>>]を入力
+install 時の[`<<_password_>>`]を入力
 以下を入力
 
 ```
-create user admin identified by '<<_任意のパスワード_>>';
+create user admin identified by '<<_password_>>';
 create database fasse;
 create database fasse_test;
 grant all on fasse.* to admin;
@@ -343,7 +345,7 @@ Username: admin
 ```
 
 左の[DATABASE CONNECTION] > [fasse]を右クリック > [Open New Database Connection]を押下
-install 時の[<<_任意のパスワード_>>]を入力
+install 時の[`<<_password_>>`]を入力
 
 ### [fasse]の[DB Notebook]が開いたらバージョンを確認
 
@@ -400,7 +402,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/fasse?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
     username: admin
-    password: <<_任意のパスワード_>>
+    password: <<_password_>>
 
 fasse:
     # local プロファイルでは認証を行わないため、JWT の公開鍵(fasse.jwt)は設定不要
@@ -416,7 +418,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/fasse_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
     username: admin
-    password: <<_任意のパスワード_>>
+    password: <<_password_>>
 
 fasse:
   jwt:
@@ -426,7 +428,7 @@ fasse:
     allowed-origins: http://localhost:5000
 ```
 
-- [<<_任意のパスワード_>>]は database 作成時に[admin]に設定したパスワード
+- [`<<_password_>>`]は database 作成時に[admin]に設定したパスワード
 - 本ファイルは画面共有で見られる前提のため、普段使っているパスワードを記載しないこと([MySQL Configurator で初期設定]を参照)
 - [public-key-pem]が未設定・不正の場合もアプリケーションは起動するが、全 API が 401 を返す
 
@@ -484,14 +486,14 @@ flutter run -d chrome
 
 Flutter-SpringBoot をローカル環境で連携すると、[CORS: Cross-Origin Resource Sharing]で止められるため、開発用に以下を修正
 
-[C:\Users\<<_username_>>\dev\flutter\packages\flutter_tools\lib\src\web\chrome.dart]を開く
+[`C:\Users\<<_username_>>\dev\flutter\packages\flutter_tools\lib\src\web\chrome.dart`]を開く
 
 ```
       '--disable-extensions',
       '--disable-web-security', // 開発用にこの行を追加
 ```
 
-[C:\Users\<<_username_>>\dev\flutter\bin\cache\flutter_tools.stamp]を削除
+[`C:\Users\<<_username_>>\dev\flutter\bin\cache\flutter_tools.stamp`]を削除
 **ビルド時に再作成されるファイルのため、削除しても問題ない**
 
 Chrome で Flutter アプリが動作することを確認
