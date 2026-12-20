@@ -405,6 +405,7 @@ spring:
     password: <<_password_>>
 
 fasse:
+  jwt:
     # local プロファイルでは認証を行わないため、JWT の公開鍵(fasse.jwt)は設定不要
     public-key-pem: ""
   cors:
