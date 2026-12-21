@@ -27,7 +27,7 @@ public final class TestDataLoader {
     }
 
     private static void requireTestDatabase(JdbcTemplate jdbc) {
-        String database = jdbc.queryForObject("SELECT DATABASE()", String.class);
+        String database = jdbc.queryForObject("SELECT current_database()", String.class);
         if (database == null || !database.endsWith("_test")) {
             throw new IllegalStateException("test data can only be loaded into a *_test database: " + database);
         }

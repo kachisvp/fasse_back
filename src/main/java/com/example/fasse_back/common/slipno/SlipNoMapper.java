@@ -8,11 +8,8 @@ import org.apache.ibatis.annotations.Param;
 public interface SlipNoMapper {
 
     /**
-     * カウンタを 1 増やす(無ければ 1 で作成する)。増やした値は {@link #selectLastInsertId()} で取得する。
+     * カウンタを 1 増やし(無ければ 1 で作成する)、増やした後の値を返す。
      * 行ロックはトランザクション終了まで保持される。
      */
-    void increment(@Param("counterName") String counterName);
-
-    /** 同じ DB 接続で直前の {@link #increment(String)} が設定した値を返す */
-    long selectLastInsertId();
+    long next(@Param("counterName") String counterName);
 }

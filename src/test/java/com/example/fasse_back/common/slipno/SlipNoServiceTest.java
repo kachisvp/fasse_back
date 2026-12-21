@@ -2,16 +2,13 @@ package com.example.fasse_back.common.slipno;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.BDDMockito.then;
 
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -27,21 +24,16 @@ class SlipNoServiceTest {
 
     @Test
     void next_purchase_incrementsCounterForDateThenFormats() {
-        given(slipNoMapper.selectLastInsertId()).willReturn(1L);
+        given(slipNoMapper.next("purchase_no#2026-07-12")).willReturn(1L);
 
         assertThat(slipNoService.next(SlipType.PURCHASE, DATE)).isEqualTo("PO-20260712-0001");
-
-        InOrder inOrder = Mockito.inOrder(slipNoMapper);
-        inOrder.verify(slipNoMapper).increment("purchase_no#2026-07-12");
-        inOrder.verify(slipNoMapper).selectLastInsertId();
     }
 
     @Test
     void next_sales_usesSalesCounter() {
-        given(slipNoMapper.selectLastInsertId()).willReturn(42L);
+        given(slipNoMapper.next("sales_no#2026-07-12")).willReturn(42L);
 
         assertThat(slipNoService.next(SlipType.SALES, DATE)).isEqualTo("SO-20260712-0042");
-        then(slipNoMapper).should().increment("sales_no#2026-07-12");
     }
 
     @Test

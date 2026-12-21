@@ -21,7 +21,7 @@ import com.example.fasse_back.support.CsvDataLoader;
 
 /**
  * 開発用 DB(local プロファイルの接続先)へのテストデータ投入(docs/specs/local-seed-data/design.md)。
- * Gradle タスク {@code seedLocal} から実行する({@code gradlew.bat seedLocal -Pconfirm=yes})。
+ * Gradle タスク {@code seedLocal} から実行する({@code ./gradlew seedLocal -Pconfirm=yes}。Windows は {@code gradlew.bat seedLocal -Pconfirm=yes})。
  *
  * <ol>
  * <li>確認({@code confirm=yes})が無ければ、DB に接続せずに終了する</li>

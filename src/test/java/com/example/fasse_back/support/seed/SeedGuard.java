@@ -19,9 +19,12 @@ public final class SeedGuard {
     private static final String CONFIRM_VALUE = "yes";
     private static final Set<String> LOCAL_HOSTS = Set.of("localhost", "127.0.0.1", "::1");
 
-    /** {@code jdbc:mysql://<ホスト>[:<ポート>]/<DB 名>[?<パラメータ>]}。IPv6 のホストは {@code [::1]} の形式 */
-    private static final Pattern MYSQL_URL =
-            Pattern.compile("jdbc:mysql://(\\[[^\\]]+\\]|[^:/?\\[\\]]+)(?::\\d+)?/([^?/]*)(?:\\?.*)?");
+    /**
+     * {@code jdbc:postgresql://<ホスト>[:<ポート>]/<DB 名>[?<パラメータ>]}。IPv6 のホストは {@code [::1]} の形式。
+     * ホストの省略({@code jdbc:postgresql:<DB 名>})と複数ホストの指定(カンマ区切り)は解析できない URL として扱う
+     */
+    private static final Pattern POSTGRESQL_URL =
+            Pattern.compile("jdbc:postgresql://(\\[[^\\]]+\\]|[^:/?,\\[\\]]+)(?::\\d+)?/([^?/]*)(?:\\?.*)?");
 
     private SeedGuard() {
     }
@@ -50,7 +53,7 @@ public final class SeedGuard {
         if (jdbcUrl == null) {
             return Optional.empty();
         }
-        Matcher matcher = MYSQL_URL.matcher(jdbcUrl);
+        Matcher matcher = POSTGRESQL_URL.matcher(jdbcUrl);
         if (!matcher.matches()) {
             return Optional.empty();
         }

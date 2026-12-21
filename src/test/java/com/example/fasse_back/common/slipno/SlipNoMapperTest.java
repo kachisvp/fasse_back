@@ -24,31 +24,26 @@ class SlipNoMapperTest {
         TestDataLoader.load(jdbc);
     }
 
-    private long next(String counterName) {
-        slipNoMapper.increment(counterName);
-        return slipNoMapper.selectLastInsertId();
-    }
-
     @Test
-    void increment_existingCounter_continuesSequence() {
+    void next_existingCounter_continuesSequence() {
         // テストデータの purchase_no#2026-07-01 は 2
-        assertThat(next("purchase_no#2026-07-01")).isEqualTo(3L);
-        assertThat(next("purchase_no#2026-07-01")).isEqualTo(4L);
+        assertThat(slipNoMapper.next("purchase_no#2026-07-01")).isEqualTo(3L);
+        assertThat(slipNoMapper.next("purchase_no#2026-07-01")).isEqualTo(4L);
         assertThat(jdbc.queryForObject(
                 "SELECT value FROM t_slip_no_counter WHERE counter_name = 'purchase_no#2026-07-01'", Long.class))
                 .isEqualTo(4L);
     }
 
     @Test
-    void increment_newDate_startsFromOne() {
-        assertThat(next("purchase_no#2026-08-01")).isEqualTo(1L);
-        assertThat(next("purchase_no#2026-08-01")).isEqualTo(2L);
-        assertThat(next("purchase_no#2026-08-02")).isEqualTo(1L);
+    void next_newDate_startsFromOne() {
+        assertThat(slipNoMapper.next("purchase_no#2026-08-01")).isEqualTo(1L);
+        assertThat(slipNoMapper.next("purchase_no#2026-08-01")).isEqualTo(2L);
+        assertThat(slipNoMapper.next("purchase_no#2026-08-02")).isEqualTo(1L);
     }
 
     @Test
-    void increment_countersArePerSlipType() {
-        assertThat(next("sales_no#2026-07-01")).isEqualTo(4L);
-        assertThat(next("purchase_no#2026-07-02")).isEqualTo(2L);
+    void next_countersArePerSlipType() {
+        assertThat(slipNoMapper.next("sales_no#2026-07-01")).isEqualTo(4L);
+        assertThat(slipNoMapper.next("purchase_no#2026-07-02")).isEqualTo(2L);
     }
 }

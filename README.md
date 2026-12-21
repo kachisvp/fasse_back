@@ -2,16 +2,17 @@
 
 <summary>よく使うコマンド</summary>
 
-# MySQL
+# PostgreSQL
 
 ## Mac
 
 ```
-mysql --version
-mysql.server start
-mysql.server restart
-mysql.server stop
-mysql -u root -p -e "select version();" 2>&1
+psql --version
+brew services start postgresql@17
+brew services restart postgresql@17
+brew services stop postgresql@17
+pg_isready -h localhost
+psql -U postgres -h localhost -c "select version();"
 ```
 
 ## Windows
@@ -19,10 +20,11 @@ mysql -u root -p -e "select version();" 2>&1
 VSCodeを管理者権限で起動すること
 
 ```
-mysql --version
-net start MySQL84
-net stop MySQL84
-mysql -u root -p -e "select version();" 2>&1
+psql --version
+net start postgresql-x64-17
+net stop postgresql-x64-17
+pg_isready -h localhost
+psql -U postgres -h localhost -c "select version();"
 ```
 
 # VSCode
@@ -55,6 +57,21 @@ mysql -u root -p -e "select version();" 2>&1
 ```
 > Developer: Reload Window
 ```
+
+</details>
+
+<details>
+
+<summary>Mac環境構築</summary>
+
+# Mac 環境構築
+
+ワークスペースの[docs]リポジトリの手順書に従う
+
+- [Mac_PostgreSQL.md]: PostgreSQL 17 のインストール、[postgres]ユーザー、[fasse] / [fasse_test]の作成
+- [Mac_SpringBoot.md]: JDK 21、VSCode の設定、[application-*.yaml]の作成、起動・テスト
+
+[application-*.yaml]の内容、開発用データの投入、API の呼び出しは、下の「Windows環境構築」の[SpringBoot]と同じ
 
 </details>
 
@@ -180,112 +197,59 @@ SPRING_PROFILES_ACTIVE=local
 - Gradle for Java
 - Spring Boot Extension Pack
 
-## MySQL 8.4 LTS
-
-### MySQL 8.0 uninstall
-
-MySQL 8.0がインストールされている場合、以下の手順でuninstallする
-
-#### サービス停止
-
-コマンドプロンプトを管理者権限で起動し、以下のコマンドを実行
-
-```
-net stop MySQL80
-```
-
-> [MySQL80 サービスは正常に停止されました。]が表示されることを確認
-
-#### uninstall
-
-[コントロールパネル]を開き、以下の「MySQL」とつくものをすべてアンインストール
-
-- MySQL Server 8.0
-- MySQL Installer - Community
-- MySQL Shell、MySQL Workbench、MySQL Router、Connector 類（入っていれば）
-
-#### フォルダ削除
-
-以下のフォルダを削除
-
-- C:\ProgramData\MySQL
-
-#### サービスが消えたかを確認
-
-[Win + R] > [services.msc]を入力 > [OK]を押下
-
-> [MySQL80]が残っている場合、以下を実行
-
-コマンドプロンプトを管理者権限で起動し、以下のコマンドを実行
-
-```
-sc delete MySQL80
-```
-
-[サービス]にて、左上の[最新の情報に更新]を押下
-
-> サービスから[MySQL80]が削除されたことを確認
-
-#### 環境変数 PATH から削除
-
-[Win + R] > [sysdm.cpl]を入力 > [OK]を押下
-[詳細設定] > [環境変数]を押下
-[システム環境変数] > [Path]を選択 > [編集]を押下
-[C:\Program Files\MySQL\MySQL Server 8.0\bin]を選択 > [削除]を押下
-
-PCを再起動
+## PostgreSQL 17
 
 ### download
 
-[https://dev.mysql.com/downloads/mysql/]を開く
-[Select Version]: [8.4.x LTS]を選択
-[Select Operating System]: [Microsoft Windows]を選択
-[Windows (x86, 64-bit), MSI Installer]の[Download]を押下
-[No thanks, just start my download.]を押下して[mysql-8.4.x-winx64.msi]を保存
-
-**[VC_redist.x64.exe](Microsoft Visual C++ 再頒布可能パッケージ)が未インストールの環境では、先にインストールが必要**
+[https://www.enterprisedb.com/downloads/postgres-postgresql-downloads]を開く
+[PostgreSQL Version]: [17.x]の[Windows x86-64]の[Download]を押下して[postgresql-17.x-windows-x64.exe]を保存
 
 ### install
 
-[mysql-8.4.x-winx64.msi]を実行
-ライセンスに同意して[Next]を押下
-[Choose Setup Type]: [Typical]を選択、その他すべてデフォルトでインストール
-インストール完了画面で[Run MySQL Configurator]にチェックが入っていることを確認して[Finish]を押下
-
-### MySQL Configurator で初期設定
-
-[MySQL Configurator]が起動したら、以下の通り設定する
+[postgresql-17.x-windows-x64.exe]を実行し、以下の通り設定する
 
 > **[`<<_password_>>`]には、普段使っているパスワードを絶対に使い回さないこと**
 >
 > - このパスワードは[application-local.yaml]等に平文で記載する
 > - ローカル DB は自分の PC からのみ接続でき、中身もテストデータのみのため、見られても問題ない
-> - そのため、簡単な値(例: [pass])で構わない
-> - 他の PC から接続されないよう、"Type and Networking"で[Open Windows Firewall ports for network access]のチェックを外すこと
+> - そのため、簡単な値(例: [postgres]。Mac の手順と同じ)で構わない
 
-- "Welcome": [Next]
-- "Data Directory": [C:\ProgramData\MySQL\MySQL Server 8.4\]であることを確認 > [Next]
-- "Type and Networking": [Config Type]は[Development Computer]、[Port]は[3306]のまま、[Open Windows Firewall ports for network access]のチェックを外して[Next]
-- "Accounts and Roles": [MySQL Root Password], [Repeat Password]: [`<<_password_>>`]を入力して[Next]
-- "Windows Service": [Windows Service Name]が[MySQL84]であることを確認、その他デフォルトで[Next]
-- "Server File Permissions": [Next]
-- "Sample Databases": チェックを入れずに[Next]
-- "Apply Configuration": [Execute]を押下
-- すべての項目にチェックが付き、[Next] > [Finish]
+- "Installation Directory": [C:\Program Files\PostgreSQL\17]のまま[Next]
+- "Select Components": [PostgreSQL Server]、[Command Line Tools]にチェック。[pgAdmin 4]は任意、[Stack Builder]はチェックを外して[Next]
+- "Data Directory": [C:\Program Files\PostgreSQL\17\data]のまま[Next]
+- "Password": [`<<_password_>>`]を入力して[Next](スーパーユーザー[postgres]のパスワード)
+- "Port": [5432]のまま[Next]
+- "Advanced Options": [Locale]は[DEFAULT]のまま[Next]
+- [Next]でインストールし、[Finish]を押下
 
-> [The configuration for MySQL Server 8.4.x was successful.]と表示されたことを確認
+**Windows のサービス名は[postgresql-x64-17]。Windows 起動時に自動で起動する**
 
-**[MySQL Configurator]は後から再実行可能
-[スタートメニュー] > [MySQL] > [MySQL Configurator 8.4]**
+### 外部から接続されないようにする
+
+[C:\Program Files\PostgreSQL\17\data\postgresql.conf]を管理者権限のエディタで開く
+[listen_addresses]が[`'*'`]になっている場合は、以下の通り変更する
+
+```
+listen_addresses = 'localhost'
+```
+
+コマンドプロンプトを管理者権限で起動し、以下のコマンドを実行してサービスを再起動する
+
+```
+net stop postgresql-x64-17
+net start postgresql-x64-17
+```
+
+**Windows ファイアウォールの許可を求められた場合も、外部からの接続は許可しないこと**
 
 ### システム環境変数に以下を追加
 
-> [PATH=%PATH%;"C:\Program Files\MySQL\MySQL Server 8.4\bin"]となる様に追加する
+> [PATH=%PATH%;"C:\Program Files\PostgreSQL\17\bin"]となる様に追加する
 
 [Win + R] > [sysdm.cpl]を入力 > [OK]を押下
 [詳細設定] > [環境変数]を押下
 [システム環境変数] > [Path]を選択 > [編集]を押下
-[新規]を押下 > [C:\Program Files\MySQL\MySQL Server 8.4\bin]を入力 > [削除]を押下
+[新規]を押下 > [C:\Program Files\PostgreSQL\17\bin]を入力
 [%JAVA_HOME%\bin]の下に配置されるまで[上へ]を押下
 [環境変数名]: [OK]を押下
 [環境変数]: [OK]を押下
@@ -294,94 +258,56 @@ PCを再起動
 ### コマンドプロンプトを開き、version を確認
 
 ```
-mysql --version
+psql --version
 ```
 
-> [mysql Ver 8.4.x for Win64 on x86_64 (MySQL Community Server - GPL)]が表示されることを確認
+> [psql (PostgreSQL) 17.x]が表示されることを確認
 
 ### 引き続きコマンドプロンプトで database を作成
 
-コマンドプロンプトを開き、以下のコマンドを実行
+以下のコマンドを実行し、パスワードを求められたら install 時の[`<<_password_>>`]を入力する
 
 ```
-mysql -u root -p
+createdb -U postgres -h localhost fasse
+createdb -U postgres -h localhost fasse_test
+psql -U postgres -h localhost -l
 ```
 
-install 時の[`<<_password_>>`]を入力
-以下を入力
-
-```
-create user admin identified by '<<_password_>>';
-create database fasse;
-create database fasse_test;
-grant all on fasse.* to admin;
-grant all on fasse_test.* to admin;
-quit
-```
+> 一覧に[fasse]、[fasse_test]が表示され、Owner が[postgres]であることを確認
 
 - [fasse]: ローカル起動(local プロファイル)で使うデータベース
 - [fasse_test]: 自動テスト(test プロファイル)で使うデータベース。テストのたびにデータを削除・投入するため、[fasse]とは分ける
-- テーブルはアプリケーション起動時・テスト開始時に Flyway が作成するため、ここではデータベースの作成と権限付与のみを行う
-- Flyway がテーブルを作成するため、[admin]には両データベースへの全権限を付与する
+- テーブルはアプリケーション起動時・テスト開始時に Flyway が作成するため、ここではデータベースの作成のみを行う
 
-**MySQL 8.4 では[mysql_native_password]認証が既定で無効のため、ユーザーは[caching_sha2_password]で作成される。
-古いドライバ/ツールで接続できない場合は、ドライバを最新版に更新すること**
-
-### VSCode Extensions
-
-[Visual Studio Code] > [左側の Extensions]を押下
-[Search Extensions in Marketplace]で以下を検索して[install]を押下
-
-- MySQL Shell for VS Code
-
-左の[MySQL Shell for VS Code]を押下
-[DB Connection Overview]を押下
-[New Connection]を押下
-以下を入力して[OK]を押下
+以下のコマンドで接続できることを確認
 
 ```
-Caption: fasse
-Username: admin
+psql -U postgres -h localhost -d fasse -c "select version();"
 ```
 
-左の[DATABASE CONNECTION] > [fasse]を右クリック > [Open New Database Connection]を押下
-install 時の[`<<_password_>>`]を入力
+> [PostgreSQL 17.x]と表示されることを確認
 
-### [fasse]の[DB Notebook]が開いたらバージョンを確認
-
-以下を入力し、[Ctrl + Enter]を押下
-
-```
-select version();
-```
-
-> [8.4.x]と表示されることを確認
+GUI クライアントが必要な場合は、[pgAdmin 4]や VSCode の拡張機能等を利用する
 
 ## Visual Studio Code 動作確認手順
 
-### MySQL
+### PostgreSQL
 
-コマンドプロンプトを開き、以下のコマンドを実行
+コマンドプロンプトを管理者権限で起動し、以下のコマンドを実行
 
 ```
 # 停止
-mysqladmin -u root -p shutdown
+net stop postgresql-x64-17
 # 起動
-mysqld
+net start postgresql-x64-17
 ```
 
 上記コマンドで起動できない場合、[サービス]から起動する
 
 ```
 [Win + R > services.msc]を入力
-[MySQL84]を右クリック > [再起動]を押下
+[postgresql-x64-17]を右クリック > [再起動]を押下
 ```
-
-### [VC_redist.x64.exe]について
-
-指示に従って[VC_redist.x64.exe]のインストールが必要な環境もある
-Wizard に従って証明書をインストール
-VSCode を再起動
 
 ### SpringBoot
 
@@ -400,8 +326,8 @@ VSCode を再起動
 ```
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/fasse?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
-    username: admin
+    url: jdbc:postgresql://localhost:5432/fasse
+    username: postgres
     password: <<_password_>>
 
 fasse:
@@ -417,8 +343,8 @@ fasse:
 ```
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/fasse_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
-    username: admin
+    url: jdbc:postgresql://localhost:5432/fasse_test
+    username: postgres
     password: <<_password_>>
 
 fasse:
@@ -429,8 +355,8 @@ fasse:
     allowed-origins: http://localhost:5000
 ```
 
-- [`<<_password_>>`]は database 作成時に[admin]に設定したパスワード
-- 本ファイルは画面共有で見られる前提のため、普段使っているパスワードを記載しないこと([MySQL Configurator で初期設定]を参照)
+- [`<<_password_>>`]は PostgreSQL の install 時に[postgres]に設定したパスワード(Mac は[postgres])
+- 本ファイルは画面共有で見られる前提のため、普段使っているパスワードを記載しないこと(Windows は[PostgreSQL 17]の[install]を参照)
 - [public-key-pem]が未設定・不正の場合もアプリケーションは起動するが、全 API が 401 を返す
 
 [src/main/java/com/example/fasse_back/FasseBackApplication.java]をデバッグ実行
@@ -499,14 +425,6 @@ Flutter-SpringBoot をローカル環境で連携すると、[CORS: Cross-Origin
 
 Chrome で Flutter アプリが動作することを確認
 
-### [MySQL Shell for VS Code]の証明書削除手順
-
-Chrome > [設定] > [プライバシーとセキュリティ] > [セキュリティ] > [証明書の管理]を押下
-[ローカル証明書] > [Windows からインポートした証明書を管理する]を押下
-[信頼されたルート証明機関] > [発行先: MySQL Shell Auto Generated CA Certificate]を選択 > [削除]を押下
-警告されるが、これで削除できる。
-再度、[Run Welcome Wizard]を実行すれば、再インストールされる。
-
 ### Android Studio をインストールした場合
 
 flutter doctor --android-licenses
@@ -519,7 +437,7 @@ flutter doctor --android-licenses
 
 # システム構成
 
-- Database: MySQL
+- Database: PostgreSQL
 - Back-End: SpringBoot
 - Front-End: Flutter
 
@@ -543,8 +461,8 @@ flutter doctor --android-licenses
 
 # 教育目標
 
-- SpringBoot で MySQL からデータを抽出し、JSON データを返却できること
-- SpringBoot で JSON データを MySQL に登録できること
+- SpringBoot で PostgreSQL からデータを抽出し、JSON データを返却できること
+- SpringBoot で JSON データを PostgreSQL に登録できること
 - Flutter で WebAPI の GET メソッドをコールし、返却された JSON データを表示できること
 - Flutter で WebAPI の POST メソッドをコールし、JSON データを送信できること
 

@@ -22,11 +22,12 @@ class SeedGuardTest {
 
     @ParameterizedTest
     @CsvSource({
-            "jdbc:mysql://localhost:3306/fasse?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true, localhost, fasse",
-            "jdbc:mysql://localhost/fasse, localhost, fasse",
-            "jdbc:mysql://LOCALHOST:3306/fasse, LOCALHOST, fasse",
-            "jdbc:mysql://127.0.0.1:3306/fasse_dev, 127.0.0.1, fasse_dev",
-            "jdbc:mysql://[::1]:3306/fasse, ::1, fasse",
+            "jdbc:postgresql://localhost:5432/fasse, localhost, fasse",
+            "jdbc:postgresql://localhost:5432/fasse?ssl=false, localhost, fasse",
+            "jdbc:postgresql://localhost/fasse, localhost, fasse",
+            "jdbc:postgresql://LOCALHOST:5432/fasse, LOCALHOST, fasse",
+            "jdbc:postgresql://127.0.0.1:5432/fasse_dev, 127.0.0.1, fasse_dev",
+            "jdbc:postgresql://[::1]:5432/fasse, ::1, fasse",
     })
     void localTarget_acceptsLocalHosts(String url, String host, String database) {
         assertThat(SeedGuard.localTarget(url)).contains(new SeedGuard.Target(host, database));
@@ -34,11 +35,10 @@ class SeedGuardTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-            "jdbc:mysql://fasse-stg.cluster-xxxx.ap-northeast-1.rds.amazonaws.com:3306/fasse",
-            "jdbc:mysql://192.168.0.10:3306/fasse",
-            "jdbc:mysql://localhost.example.com:3306/fasse",
-            "jdbc:mysql://localhost,remote-host:3306/fasse",
-            "jdbc:mysql://[2001:db8::1]:3306/fasse",
+            "jdbc:postgresql://fasse-stg.cluster-xxxx.ap-northeast-1.rds.amazonaws.com:5432/fasse",
+            "jdbc:postgresql://192.168.0.10:5432/fasse",
+            "jdbc:postgresql://localhost.example.com:5432/fasse",
+            "jdbc:postgresql://[2001:db8::1]:5432/fasse",
     })
     void localTarget_rejectsRemoteHosts(String url) {
         assertThat(SeedGuard.localTarget(url)).isEmpty();
@@ -47,10 +47,11 @@ class SeedGuardTest {
     @ParameterizedTest
     @NullAndEmptySource
     @ValueSource(strings = {
-            "jdbc:postgresql://localhost:5432/fasse",
-            "jdbc:mysql:loadbalance://localhost:3306/fasse",
-            "jdbc:mysql://localhost:3306",
-            "localhost:3306/fasse",
+            "jdbc:mysql://localhost:3306/fasse",
+            "jdbc:postgresql:fasse",
+            "jdbc:postgresql://localhost,remote-host:5432/fasse",
+            "jdbc:postgresql://localhost:5432",
+            "localhost:5432/fasse",
     })
     void localTarget_rejectsUnparsableUrls(String url) {
         assertThat(SeedGuard.localTarget(url)).isEmpty();
@@ -58,7 +59,7 @@ class SeedGuardTest {
 
     @Test
     void parse_extractsHostAndDatabaseWithoutParameters() {
-        assertThat(SeedGuard.parse("jdbc:mysql://db.example.com:3306/fasse?user=admin&password=secret"))
+        assertThat(SeedGuard.parse("jdbc:postgresql://db.example.com:5432/fasse?user=admin&password=secret"))
                 .contains(new SeedGuard.Target("db.example.com", "fasse"));
     }
 }

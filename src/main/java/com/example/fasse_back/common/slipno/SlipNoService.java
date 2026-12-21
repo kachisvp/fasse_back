@@ -22,12 +22,11 @@ public class SlipNoService {
 
     /**
      * 次の伝票番号を採番する。伝票登録と同じトランザクション内で呼ぶこと
-     * ({@code LAST_INSERT_ID()} を同じ DB 接続で取得し、ロールバック時に連番も戻すため)。
+     * (同じ基準日の同時登録を行ロックで直列化し、ロールバック時に連番も戻すため)。
      */
     @Transactional(propagation = Propagation.MANDATORY)
     public String next(SlipType type, LocalDate baseDate) {
-        slipNoMapper.increment(type.getCounterPrefix() + "#" + baseDate);
-        long sequence = slipNoMapper.selectLastInsertId();
+        long sequence = slipNoMapper.next(type.getCounterPrefix() + "#" + baseDate);
         return format(type, baseDate, sequence);
     }
 

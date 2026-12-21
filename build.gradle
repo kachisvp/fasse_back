@@ -32,8 +32,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.5'
 	implementation 'org.flywaydb:flyway-core'
-	implementation 'org.flywaydb:flyway-mysql'
-	runtimeOnly 'com.mysql:mysql-connector-j'
+	implementation 'org.flywaydb:flyway-database-postgresql'
+	runtimeOnly 'org.postgresql:postgresql'
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 	annotationProcessor 'org.projectlombok:lombok'
@@ -87,7 +87,7 @@ tasks.named('check') {
 }
 
 // 開発用 DB へのテストデータ投入(docs/specs/local-seed-data/design.md 5 節)
-// 実行例: gradlew.bat seedLocal -Pconfirm=yes
+// 実行例: ./gradlew seedLocal -Pconfirm=yes(Windows は gradlew.bat seedLocal -Pconfirm=yes)
 tasks.register('seedLocal', JavaExec) {
 	group = 'application'
 	description = 'ローカル DB(fasse)の全データを削除し、src/test/resources/testdata/ を投入する'

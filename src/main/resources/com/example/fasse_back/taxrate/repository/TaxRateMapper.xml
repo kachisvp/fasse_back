@@ -6,14 +6,16 @@
         id, tax_category, description, rate, valid_from, valid_to, created_at, updated_at
     </sql>
 
-    <!-- ENUM 型の列は定義順(STANDARD, REDUCED, EXEMPT)で並ぶ -->
+    <!-- 税区分は文字列順ではなく STANDARD, REDUCED, EXEMPT の順に並べる(design.md 3.2 節) -->
     <select id="findAll" resultType="com.example.fasse_back.taxrate.entity.TaxRate">
         SELECT <include refid="columns"/>
         FROM m_tax_rate
         <where>
             <if test="taxCategory != null">tax_category = #{taxCategory}</if>
         </where>
-        ORDER BY tax_category, valid_from
+        ORDER BY
+            CASE tax_category WHEN 'STANDARD' THEN 1 WHEN 'REDUCED' THEN 2 ELSE 3 END,
+            valid_from
     </select>
 
     <select id="findByKey" resultType="com.example.fasse_back.taxrate.entity.TaxRate">
