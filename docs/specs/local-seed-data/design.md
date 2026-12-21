@@ -45,7 +45,7 @@ gradlew.bat seedLocal -Pconfirm=yes
 | 接続先 | Spring コンテキスト起動後、データ変更前 | `spring.datasource.url` のホストが `localhost` / `127.0.0.1` / `::1`(`[::1]`) | `seed is allowed only for local database: host=<ホスト>` を ERROR で出力し、終了コード 1 で終了 |
 
 - 確認 NG 時のメッセージ: `seedLocal deletes all data in the local database and loads src/test/resources/testdata/. Run with -Pconfirm=yes to proceed.`
-- 接続先の判定は JDBC URL(`jdbc:mysql://<ホスト>[:<ポート>]/<DB 名>?...`)からホストを取り出して行う。解析できない URL は NG とする
+- 接続先の判定は JDBC URL(`jdbc:postgresql://<ホスト>[:<ポート>]/<DB 名>?...`)からホストを取り出して行う。解析できない URL(ホストを省略した `jdbc:postgresql:<DB 名>`、複数ホストの指定を含む)は NG とする
 - ログに出すのは接続先のホスト名と DB 名のみとし、ユーザー名・パスワード・URL のパラメータは出力しない
 
 ### 3.1 Flyway の適用タイミング
@@ -56,7 +56,8 @@ Flyway のマイグレーションは Spring コンテキストの起動時(接�
 
 - 1 トランザクション(`TransactionTemplate`)内で、`CsvDataLoader.TABLES` の逆順に `DELETE FROM <テーブル>` → 正順に CSV を投入する
 - 途中で失敗した場合はロールバックし、例外のスタックトレースを ERROR で出力して終了コード 1 で終了する
-- `DELETE` を使う(`TRUNCATE` は暗黙のコミットを伴い、ロールバックできないため)。`AUTO_INCREMENT` の値はリセットされないが、CSV の id は明示指定で投入され、以降の採番は既存の最大値より大きい値になるため、id は重複しない
+- `DELETE` を使い、`TABLES` の逆順に削除する(FK の依存順を守り、`TRUNCATE ... CASCADE` で意図しないテーブルまで消さないため)
+- CSV の id は明示指定で投入する。IDENTITY のシーケンスは id を指定した投入では進まないため、投入後に `CsvDataLoader` がシーケンスを id の最大値に合わせる(`docs/specs/purchase-sales/design.md` 10.2 節)。これにより、以降の登録で id は重複しない
 - 伝票番号の採番カウンタ(`t_slip_no_counter`)は、テストデータのヘッダの伝票番号と整合する値で投入されるため、投入後の伝票登録で番号は重複しない
 - 完了時にテーブルごとの投入件数を INFO で出力する(例: `m_item: 5 rows`)
 

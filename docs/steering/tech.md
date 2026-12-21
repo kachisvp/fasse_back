@@ -7,7 +7,7 @@
 | 言語 | Java 21 |
 | フレームワーク | Spring Boot 3.5 系(Spring Web / Spring Security / Bean Validation) |
 | 永続化 | MyBatis(`mybatis-spring-boot-starter`)。JPA は使わない |
-| DB | Aurora MySQL Serverless v2(MySQL 8.0 互換)。ローカルは MySQL 8.4 |
+| DB | PostgreSQL 17(ローカル)。AWS は Aurora PostgreSQL Serverless v2 を予定(構築は `fasse_infra` の別仕様) |
 | スキーマ管理 | Flyway(`src/main/resources/db/migration/`) |
 | 認証(JWT 検証) | `spring-boot-starter-oauth2-resource-server`(Nimbus)。KMS 公開鍵(PEM)で RS256 署名を検証 |
 | ログ | SLF4J + Logback(`logback-spring.xml`)。AWS 上は構造化ログ(JSON)を標準出力 → CloudWatch Logs |
@@ -19,13 +19,13 @@
 
 | 環境 | 位置づけ | DB | JWT 公開鍵 |
 |---|---|---|---|
-| local | 開発者 PC(Windows)上での実行 | ローカルの MySQL 8.4、データベース `fasse` | 不要(認証を行わない) |
-| test | 自動テスト(`gradlew.bat test`) | ローカルの MySQL 8.4、データベース `fasse_test` | テスト内で生成した鍵ペア |
-| dev / stg | AWS(Fargate + Aurora)。`fasse_infra` の環境名に合わせる | Aurora MySQL Serverless v2 | `fasse_infra` の stg と同じ公開鍵 PEM |
+| local | 開発者 PC(Windows / Mac)上での実行 | ローカルの PostgreSQL 17、データベース `fasse` | 不要(認証を行わない) |
+| test | 自動テスト(`./gradlew test`) | ローカルの PostgreSQL 17、データベース `fasse_test` | テスト内で生成した鍵ペア |
+| dev / stg | AWS(Fargate + Aurora)。`fasse_infra` の環境名に合わせる | Aurora PostgreSQL Serverless v2(未構築) | `fasse_infra` の stg と同じ公開鍵 PEM |
 
 - 環境は Spring Profile(`local` / `test` / `aws`)で切り替える
 - テストはデータを削除・投入するため、`local` とは別のデータベース(`fasse_test`)を使う
-- ローカル(MySQL 8.4)と Aurora(MySQL 8.0 互換)のバージョン差があるため、SQL・DDL は両方で動く構文に限る
+- Aurora PostgreSQL を構築する際は、メジャーバージョンをローカル(PostgreSQL 17)に合わせる
 
 ### 設定値・機密情報の与え方
 
@@ -63,21 +63,23 @@
 
 ## 4. 開発環境
 
-- Windows
+- Windows / Mac
 - JDK 21
-- MySQL 8.4(ローカルにインストール)
+- PostgreSQL 17(ローカルにインストール)
 
 インストール・初期設定の手順は `README.md` に記載する。
 
 ## 5. よく使うコマンド
 
 ```bash
-gradlew.bat bootRun                           # SPRING_PROFILES_ACTIVE=local
-gradlew.bat test                              # unit + integration tests (requires local MySQL)
-gradlew.bat build                             # build with tests
-gradlew.bat jacocoTestReport                  # coverage report
-gradlew.bat seedLocal -Pconfirm=yes           # reset local DB (fasse) and load test data
+./gradlew bootRun                             # SPRING_PROFILES_ACTIVE=local
+./gradlew test                                # unit + integration tests (requires local PostgreSQL)
+./gradlew build                               # build with tests
+./gradlew jacocoTestReport                    # coverage report
+./gradlew seedLocal -Pconfirm=yes             # reset local DB (fasse) and load test data
 ```
+
+- 例は Mac のコマンド。Windows では `./gradlew` を `gradlew.bat` に読み替える
 
 - 動作確認は Postman で行う。`fasse_infra/postman/` のコレクションを、ベース URL を `http://localhost:8080` に変えた環境で利用する
 
@@ -85,4 +87,4 @@ gradlew.bat seedLocal -Pconfirm=yes           # reset local DB (fasse) and load 
 
 - 仕様駆動開発: 機能ごとに `docs/specs/<feature>/` に `requirements.md` / `design.md` / `tasks.md` を作成し、承認を得てから実装する
 - 実装が仕様と食い違う場合は、先に仕様を更新してから実装を直す
-- コミット前に `gradlew.bat build` を実行し、テストが失敗する変更はコミットしない
+- コミット前に `./gradlew build` を実行し、テストが失敗する変更はコミットしない

@@ -3,7 +3,7 @@
 ## 背景
 
 - Fasse の WebAPI は現在 `fasse_infra` の API Gateway + Lambda + DynamoDB で提供している
-- WebAPI 受口を Spring Boot(Fargate)に、データストアを Aurora MySQL Serverless に置き換える。本仕様はその Spring Boot 側の実装を対象とする
+- WebAPI 受口を Spring Boot(Fargate)に、データストアを Aurora PostgreSQL Serverless に置き換える。本仕様はその Spring Boot 側の実装を対象とする
 - 置き換えの前後でフロントエンドの改修が不要となるよう、API 仕様([openapi.yaml](./openapi.yaml))と振る舞いを Lambda 実装に合わせる
 
 ## 目的

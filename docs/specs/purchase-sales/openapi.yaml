@@ -3,7 +3,7 @@ info:
   title: Fasse 仕入・売上管理API
   version: "1.0.0"
   description: |
-    仕入・売上管理のAPI仕様（WebAPI受口: Spring Boot、データストア: Aurora MySQL Serverless）。詳細はdesign.mdを参照。
+    仕入・売上管理のAPI仕様（WebAPI受口: Spring Boot、データストア: Aurora PostgreSQL Serverless）。詳細はdesign.mdを参照。
     全エンドポイントでJWT認証（Authorization: Bearer <JWT>）が必須。詳細はdocs/specs/authenticationを参照。
 
     リクエストの扱い（詳細はdesign.md「入力検証・エラー応答」）:

@@ -19,7 +19,7 @@
 
 ```
 現在:     Flutter(Web) → API Gateway → Lambda → DynamoDB          (fasse_infra)
-置き換え後: Flutter(Web) → Spring Boot(Fargate) → Aurora MySQL Serverless (fasse_back)
+置き換え後: Flutter(Web) → Spring Boot(Fargate) → Aurora PostgreSQL Serverless (fasse_back)
 ```
 
 - 置き換えの前後で、API 仕様と JWT 認証の仕組み(KMS 公開鍵による検証)は変えない
