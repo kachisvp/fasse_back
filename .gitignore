@@ -35,10 +35,11 @@ out/
 /nbdist/
 /.nb-gradle/
 
-### VS Code ###
-.vscode/
+### Local config ###
 application-*.yaml
-MYSQL.session.sql
 
 ### Application logs ###
 logs/
+
+### macOS ###
+.DS_Store

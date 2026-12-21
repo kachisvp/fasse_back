@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "fasse_back (local)",
+            "request": "launch",
+            "mainClass": "com.example.fasse_back.FasseBackApplication",
+            "projectName": "fasse_back",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "local"
+            },
+            "console": "internalConsole"
+        }
+    ]
+}
