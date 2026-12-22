@@ -335,7 +335,7 @@ fasse:
     # local プロファイルでは認証を行わないため、JWT の公開鍵(fasse.jwt)は設定不要
     public-key-pem: ""
   cors:
-    allowed-origins: http://localhost:5000
+    allowed-origins: http://localhost:5050
 ```
 
 [application-test.yaml]: 自動テスト用
@@ -352,7 +352,7 @@ fasse:
     # テストではテストコード内で生成した鍵ペアの公開鍵を設定するため空とする
     public-key-pem: ""
   cors:
-    allowed-origins: http://localhost:5000
+    allowed-origins: http://localhost:5050
 ```
 
 - [`<<_password_>>`]は PostgreSQL の install 時に[postgres]に設定したパスワード(Mac は[postgres])

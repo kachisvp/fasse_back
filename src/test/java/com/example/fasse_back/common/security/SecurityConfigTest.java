@@ -112,11 +112,11 @@ class SecurityConfigTest {
     @Test
     void corsPreflight_isAllowedWithoutToken() throws Exception {
         mvc.perform(options("/items")
-                .header(HttpHeaders.ORIGIN, "http://localhost:5000")
+                .header(HttpHeaders.ORIGIN, "http://localhost:5050")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "Authorization, Content-Type"))
                 .andExpect(status().isOk())
-                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5000"));
+                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5050"));
     }
 
     @Test
@@ -129,7 +129,7 @@ class SecurityConfigTest {
 
     @Test
     void corsActualRequest_exposesRequestIdHeader() throws Exception {
-        mvc.perform(get("/items").header(HttpHeaders.ORIGIN, "http://localhost:5000")
+        mvc.perform(get("/items").header(HttpHeaders.ORIGIN, "http://localhost:5050")
                 .header(HttpHeaders.AUTHORIZATION, JwtTestSupport.bearer()))
                 .andExpect(status().isOk())
                 .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, equalTo("X-Request-Id")));

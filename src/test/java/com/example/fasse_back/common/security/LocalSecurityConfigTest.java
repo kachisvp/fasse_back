@@ -42,7 +42,7 @@ import com.example.fasse_back.support.JwtTestSupport;
  */
 @WebMvcTest(ItemController.class)
 @ActiveProfiles("local")
-@TestPropertySource(properties = "fasse.cors.allowed-origins=http://localhost:5000")
+@TestPropertySource(properties = "fasse.cors.allowed-origins=http://localhost:5050")
 @EnableConfigurationProperties(FasseProperties.class)
 @Import({ SecurityConfig.class, JwtDecoderConfig.class, LocalSecurityConfig.class, JsonAuthenticationEntryPoint.class,
         JacksonConfig.class, CorsConfig.class })
@@ -106,11 +106,11 @@ class LocalSecurityConfigTest {
     @Test
     void corsPreflight_fromAllowedOrigin_isAllowed() throws Exception {
         mvc.perform(options("/items")
-                .header(HttpHeaders.ORIGIN, "http://localhost:5000")
+                .header(HttpHeaders.ORIGIN, "http://localhost:5050")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "Content-Type"))
                 .andExpect(status().isOk())
-                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5000"));
+                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5050"));
     }
 
     @Test

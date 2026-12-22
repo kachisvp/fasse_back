@@ -324,7 +324,7 @@ CREATE TABLE t_sales_detail (
 
 ### 8.2 CORS
 
-- `fasse.cors.allowed-origins` で許可するオリジンを指定する(例: `http://localhost:5000`, CloudFront のドメイン)
+- `fasse.cors.allowed-origins` で許可するオリジンを指定する(例: `http://localhost:5050`, CloudFront のドメイン)
 - 許可メソッド: `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`。許可ヘッダ: `Authorization`, `Content-Type`。公開ヘッダ: `X-Request-Id`
 
 ### 8.3 設定値
@@ -336,7 +336,7 @@ CREATE TABLE t_sales_detail (
 | `spring.datasource.url` | `${DB_URL}` | `jdbc:postgresql://localhost:5432/fasse` | `jdbc:postgresql://localhost:5432/fasse_test` |
 | `spring.datasource.username` / `password` | `${DB_USERNAME}` / `${DB_PASSWORD}` | 開発者ごとの値 | 開発者ごとの値 |
 | `fasse.jwt.public-key-pem` | `${JWT_PUBLIC_KEY_PEM:}`(未設定なら全 API が 401) | `fasse_infra/jwt_public_key.pem` の内容 | 空(テストコードで生成した公開鍵を設定する) |
-| `fasse.cors.allowed-origins` | `${CORS_ALLOWED_ORIGINS}` | `http://localhost:5000` | `http://localhost:5000` |
+| `fasse.cors.allowed-origins` | `${CORS_ALLOWED_ORIGINS}` | `http://localhost:5050` | `http://localhost:5050` |
 | `logging.level.root` | `${LOG_LEVEL:INFO}` | 継承 | 継承 |
 
 ## 9. Lambda 実装と意図的に異なる点

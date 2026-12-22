@@ -14,6 +14,13 @@ java {
 	}
 }
 
+// @PathVariable 等で名前を省略した引数を Spring が解決できるよう、引数名をクラスファイルに残す。
+// Spring Boot Gradle プラグインは Gradle ビルド時のみ自動で付与するため、
+// VS Code(Eclipse JDT)でビルド・F5 実行した場合にも反映されるよう明示的に指定する
+tasks.withType(JavaCompile).configureEach {
+	options.compilerArgs.add('-parameters')
+}
+
 configurations {
 	compileOnly {
 		extendsFrom annotationProcessor
